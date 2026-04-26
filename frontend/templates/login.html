@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - SecureCryptor</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="index.html"
+          >SecureCryptor</a
+        >
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="faq.html">FAQ</a>
+            </li>
+            <li class="nav-item">
+              <button id="themeToggle" class="btn btn-link nav-link">
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container d-flex align-items-center min-vh-100 py-5">
+      <div class="flip-container">
+        <div class="flip-card-inner" id="flipCard">
+          <div class="flip-card-front">
+            <div class="d-flex justify-content-center mb-4 w-100">
+              <button class="btn btn-primary w-50 active" disabled>
+                Log In
+              </button>
+              <button
+                class="btn btn-outline-secondary w-50"
+                id="flipToSignupTop"
+              >
+                Sign Up
+              </button>
+            </div>
+
+            <h3 class="mb-4">
+              <i class="fas fa-user-lock text-primary"></i> Welcome Back
+            </h3>
+
+            <form id="loginForm">
+              <div class="mb-3 text-start">
+                <label class="form-label">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text"
+                    ><i class="fas fa-envelope"></i
+                  ></span>
+                  <input
+                    type="email"
+                    id="loginEmail"
+                    class="form-control"
+                    placeholder="name@gmail.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3 text-start" id="passGroup">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"
+                    ><i class="fas fa-lock"></i
+                  ></span>
+                  <input
+                    type="password"
+                    id="loginPass"
+                    class="form-control"
+                    placeholder="Password"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3 text-start d-none" id="otpGroup">
+                <label class="form-label text-warning">OTP Code</label>
+                <div class="input-group">
+                  <span class="input-group-text"
+                    ><i class="fas fa-key"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="loginOtp"
+                    class="form-control"
+                    placeholder="Check email"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="loginBtn"
+                class="btn btn-primary w-100 mb-3"
+              >
+                Login
+              </button>
+              <div id="loginMessage" class="mb-3 fw-bold"></div>
+            </form>
+          </div>
+
+          <div class="flip-card-back">
+            <div class="d-flex justify-content-center mb-4 w-100">
+              <button
+                class="btn btn-outline-secondary w-50"
+                id="flipToLoginTop"
+              >
+                Log In
+              </button>
+              <button class="btn btn-primary w-50 active" disabled>
+                Sign Up
+              </button>
+            </div>
+
+            <h3 class="mb-4">
+              <i class="fas fa-user-plus text-success"></i> Create Account
+            </h3>
+
+            <form id="signupForm">
+              <div class="mb-3 text-start">
+                <label class="form-label">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text"
+                    ><i class="fas fa-user"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="signupName"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3 text-start">
+                <label class="form-label">Email (@gmail.com)</label>
+                <div class="input-group">
+                  <span class="input-group-text"
+                    ><i class="fas fa-envelope"></i
+                  ></span>
+                  <input
+                    type="email"
+                    id="signupEmail"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3 text-start">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"
+                    ><i class="fas fa-lock"></i
+                  ></span>
+                  <input
+                    type="password"
+                    id="signupPass"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 mb-3">
+                Sign Up
+              </button>
+              <div id="signupMessage" class="mb-3 fw-bold"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/matrix.js"></script>
+  </body>
+</html>
