@@ -1,0 +1,331 @@
+/* --- 1. GLOBAL VARIABLES & THEMES --- */
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --primary-color: #0d6efd;
+  --accent-color: #0dcaf0;
+  --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f172a; /* Deep Cyber Blue */
+  --text-color: #e2e8f0;
+  --card-bg: #1e293b;
+  --primary-color: #3b82f6;
+  --accent-color: #22d3ee;
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* --- 2. BASE STYLES --- */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Security Background Effect Subtle Gradient */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      circle at 10% 20%,
+      rgba(13, 110, 253, 0.05) 0%,
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(34, 211, 238, 0.05) 0%,
+      transparent 20%
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* MATRIX BACKGROUND */
+canvas#matrixCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+[data-theme="dark"] canvas#matrixCanvas {
+  opacity: 0.3;
+}
+
+/* --- 3. NAVBAR --- */
+.navbar {
+  background-color: var(--card-bg) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+[data-theme="dark"] .navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+[data-theme="dark"] .navbar-brand,
+[data-theme="dark"] .nav-link {
+  color: var(--text-color) !important;
+}
+
+/* --- 4. CARDS & CONTAINERS --- */
+.card,
+.auth-container {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+/* Glassmorphism Logic */
+.card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] .card {
+  background: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- 5. FORMS & INPUTS --- */
+input,
+textarea,
+select {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: 1px solid rgba(128, 128, 128, 0.3) !important;
+}
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25) !important;
+}
+
+/* Fix Input Fields in Dark Mode */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* --- 6. DARK MODE TEXT FIXES --- */
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal-content {
+  color: var(--text-color);
+}
+
+/* Force headings and paragraphs to be light in dark mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] li,
+[data-theme="dark"] label {
+  color: #e2e8f0 !important;
+}
+
+/* text-muted is too dark for dark mode make it lighter. */
+[data-theme="dark"] .text-muted {
+  color: #adb5bd !important;
+}
+[data-theme="dark"] .list-group-item {
+  color: #e2e8f0 !important;
+}
+
+/* --- 7. ANIMATIONS --- */
+.hero-animate {
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.floating-shield {
+  animation: float 3s ease-in-out infinite;
+  font-size: 5rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  display: block;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* --- 8. GLITCH EFFECT  --- */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--text-color);
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--primary-color);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--accent-color);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip: rect(12px, 9999px, 32px, 0);
+  }
+  50% {
+    clip: rect(65px, 9999px, 80px, 0);
+  }
+  100% {
+    clip: rect(20px, 9999px, 10px, 0);
+  }
+}
+
+@keyframes glitch-anim2 {
+  0% {
+    clip: rect(85px, 9999px, 14px, 0);
+  }
+  50% {
+    clip: rect(15px, 9999px, 42px, 0);
+  }
+  100% {
+    clip: rect(3px, 9999px, 58px, 0);
+  }
+}
+
+/* --- 9. FAQ PAGE --- */
+[data-theme="dark"] .accordion-button {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid #334155;
+  box-shadow: none;
+}
+[data-theme="dark"] .accordion-body {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-top: 1px solid #334155;
+}
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1);
+}
+[data-theme="dark"] .accordion-button.collapsed {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+/* --- 10. FLIP CARD STYLES (LOGIN/SIGNUP) --- */
+/* This section handles the 3D rotation logic */
+.flip-container {
+  background-color: transparent;
+  width: 450px;
+  height: 650px;
+  perspective: 1000px;
+  margin: auto;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+/* Trigger class for Javascript */
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  /* Glassmorphism Styles applied to faces */
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+}
+/* Pre-rotate the back side */
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+.input-group-text {
+  background-color: #f8f9fa; /* Light grey background for the icon box */
+  color: #333333 !important; /* Dark Grey color for the Icon itself */
+  border-right: none; /* Seamless look with the input */
+}
+
+.input-group-text i {
+  color: #4a4a4a !important; /* Force the icon specifically to be dark */
+}
+
+/* Optional: Ensure the input field matches seamlessly */
+.form-control {
+  border-left: none;
+}
